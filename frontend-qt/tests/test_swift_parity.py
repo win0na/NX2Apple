@@ -1532,10 +1532,16 @@ class LibraryAndSpaceTests(unittest.TestCase):
                 return Path(s)
 
             gm.Path = map_win_path  # type: ignore[attr-defined]
-            # Without the fix, game.py's .split(':') splits 'D:\...' into 'D' and '\games\...', falling back to dm/games (KeyError: 'v0')
+            # Before engine 36c341db (tools/game: split DM_GAMES_DIR with os.pathsep, #3986) game.py's .split(':') split
+            # 'D:\...' into 'D' and '\games\...', falling back to dm/games (KeyError: 'v0'). That commit splits on
+            # os.pathsep, so on Windows (';') the unpatched load already finds the derived profile, while on POSIX
+            # (':') the drive colon still mis-splits. What the shim below has to fix therefore depends on the host.
             with mock.patch.dict(os.environ, {'DM_GAMES_DIR': win_dm_games_dir, 'DM_GAMES_FIRST': '1'}):
                 fallback_g = gm.load('0100ABF008968000')
-                self.assertNotIn('v0', fallback_g.builds())
+                if os.pathsep == ';':
+                    self.assertIn('v0', fallback_g.builds())
+                else:
+                    self.assertNotIn('v0', fallback_g.builds())
 
                 # Apply the shim's _split_dm_games_dir and _patch_game_module logic
                 ns: dict = {'os': os}
