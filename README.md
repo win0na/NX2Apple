@@ -30,7 +30,7 @@
 - **Zero-JIT iOS cheats, in-game Memory Scanner, and virtual Amiibo library**: Fetch public cheats online on Mac, Windows, and iOS with ARM64 safety screening, ~10-second `--cheat-dir` trampoline baking, and an in-game iOS Memory Scanner (`u8` to `f32`). Built-in Mac and Windows virtual Amiibo managers generate and sync 540-byte NTAG215 `.bin` cards for one-tap in-game scanning across iOS and Mac.
 - **Multi-user accounts, cloud saves, and 3DS-style Activity Log**: Switch players (`DM_USER`) across Mac and iOS with per-user `save_user<N>.dmsync` cloud sync, smart JKSV/Checkpoint import and export, and playtime calendars across Mac, iOS, and iPadOS.
 - **Frame generation, LAN play, HDR screenshots, and slim hot-loaded iOS shell**: Adds 30-to-60 MetalFX optical-flow frame generation (`DM_FRAMEGEN`), LDN local wireless/LAN networking (`DM_NETWORK`), GPU BC-to-ASTC transcoding, `portrait-full` (past Dynamic Island) and `Stretch` picture modes, iOS HDR Photos screenshots, hot-loaded `DmGame.framework` with `.p12` on-device signing, custom shared-shell Bundle IDs, and **10 UI languages**.
-- **Compressed build seeds, queue editing, and 503 game profiles (36 Switch 2)**: Zstd-compressed `build-seeds` cut refresh storage by ~90% while preserving DLCs, paired with in-place Mac build queue editing, Windows multi-game `BuildQueue` with up to 2 GiB emulated Oodle heap, and **503 game profiles** including **36 Switch 2 games** (no `prod.keys` needed).
+- **Compressed build seeds, queue editing, and 621 game profiles (49 Switch 2)**: Zstd-compressed `build-seeds` cut refresh storage by ~90% while preserving DLCs, paired with in-place Mac build queue editing, Windows multi-game `BuildQueue` with up to 2 GiB emulated Oodle heap, and **621 game profiles** including **49 Switch 2 games** (no `prod.keys` needed).
 
 Every release is in the [changelog](CHANGELOG.md).
 
@@ -146,11 +146,11 @@ for your own games.
 **On the Mac**, a finished game appears in the library with its key art. **Play** starts it.
 **Launch options** (per game, kept across rebuilds) set the frame rate, console mode (docked or
 handheld), render scale and upscaling, game language, controls and more. What each does is in
-[docs/settings.md](https://github.com/seedds/nxnative/blob/fdbc3d0d49537524a6e18fb760927bca8e132545/docs/settings.md). A controller drives the launcher as well as the games.
+[docs/settings.md](https://github.com/seedds/nxnative/blob/c12cbc9a421155489d4e291312c5ea704729af15/docs/settings.md). A controller drives the launcher as well as the games.
 
 **On the iPhone**, the app shows the same settings before the game starts, tap **Play**. Touch
 controls come in a 2D and a 3D layout (tap the button at the top centre), and a connected controller
-(Xbox, PlayStation, Switch Pro, MFi) replaces them. [docs/playing.md](https://github.com/seedds/nxnative/blob/fdbc3d0d49537524a6e18fb760927bca8e132545/docs/playing.md) covers touch,
+(Xbox, PlayStation, Switch Pro, MFi) replaces them. [docs/playing.md](https://github.com/seedds/nxnative/blob/c12cbc9a421155489d4e291312c5ea704729af15/docs/playing.md) covers touch,
 rumble and motion. Short stutters the first time a scene appears are normal: the app compiles
 graphics for it once and remembers them. The game's data (`romfs.img`) can live on an external drive
 that the Files app picks.
@@ -188,7 +188,7 @@ anything extracted from a game.
 
 ## Games
 
-503 games have a profile. Many are reported playable on an iPhone upstream, and most have a
+621 games have a profile. Many are reported playable on an iPhone upstream, and most have a
 profile that has not been tried on a phone yet. A few of them:
 
 | Game | Where it runs | Status |
@@ -216,7 +216,7 @@ Weave has been verified at 60 fps on iPhone. [GAMES.md](GAMES.md#switch-2-games)
 ## Limitations
 
 - **Only the games with a profile.** A title outside the list needs bring-up work of its own. The
-  place to start is [docs/agents](https://github.com/seedds/nxnative/blob/fdbc3d0d49537524a6e18fb760927bca8e132545/docs/agents/README.md), upstream's guide for another Switch title.
+  place to start is [docs/agents](https://github.com/seedds/nxnative/blob/c12cbc9a421155489d4e291312c5ea704729af15/docs/agents/README.md), upstream's guide for another Switch title.
 - **Big games on an iPhone hit a memory limit.** Without the Increased Memory Limit entitlement iOS
   gives the app about 3.4 GB, which is not enough for Tears of the Kingdom. The app requests it, and
   AltStore Classic 2.2+, Impactor and Xcode with a Personal Team keep it. SideStore with a free Apple
@@ -240,7 +240,7 @@ Weave has been verified at 60 fps on iPhone. [GAMES.md](GAMES.md#switch-2-games)
   [patches/README.md](patches/README.md) explains it, and `python3 tools/engine.py status` lists what
   is carried. A daily job moves the pin and opens a pull request, or an issue naming the patch that no
   longer fits. The links to the engine's documents in this README point at nxnative at the pinned commit.
-- **Another Switch game:** [docs/agents](https://github.com/seedds/nxnative/blob/fdbc3d0d49537524a6e18fb760927bca8e132545/docs/agents/README.md) (extraction, binary survey, bring-up).
+- **Another Switch game:** [docs/agents](https://github.com/seedds/nxnative/blob/c12cbc9a421155489d4e291312c5ea704729af15/docs/agents/README.md) (extraction, binary survey, bring-up).
 - **Release history:** [CHANGELOG.md](CHANGELOG.md).
 
 ## Credits
@@ -272,7 +272,7 @@ All of the engine work is other people's. This repository adds the launcher and 
 - **yuzu**, **deko3d**, **libvpx**, **stb_vorbis**, **libdeflate** — see upstream's acknowledgement
   list for what each contributes.
 
-`dm/third_party` ships other projects with their licenses ([list](https://github.com/seedds/nxnative/blob/fdbc3d0d49537524a6e18fb760927bca8e132545/dm/third_party/README.md)).
+`dm/third_party` ships other projects with their licenses ([list](https://github.com/seedds/nxnative/blob/c12cbc9a421155489d4e291312c5ea704729af15/dm/third_party/README.md)).
 
 ## Legal
 
